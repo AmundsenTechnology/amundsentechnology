@@ -174,6 +174,46 @@
   .cta.ghost{ background:none; }
   .cta.ghost::after{ content:none; }
 
+  /* ---------- hero: sjakkbrett, kongen i sikkerhet ---------- */
+  .hero{ position:relative; }
+  .hero > *{ position:relative; z-index:1; }
+  .hero .hero-art{
+    position:absolute; z-index:0; pointer-events:none;
+    top:clamp(3rem,7vw,6.2rem); right:calc(-1 * var(--pad) - 30px);
+    width:min(52vw, 760px); height:auto;
+    animation:fade 1.6s .2s both;
+  }
+  .story{ position:absolute; right:0; bottom:clamp(2.4rem,4vw,2.8rem); width:27.5rem; }
+  .story .label{
+    font-family:var(--f-mono); font-size:.69rem; letter-spacing:.18em;
+    text-transform:uppercase; color:var(--mute); margin-bottom:.6rem;
+  }
+  .story .line{
+    font-family:var(--f-display); font-style:italic; font-weight:300;
+    font-size:clamp(1.25rem, 1.9vw, 1.45rem); line-height:1.32; color:var(--bone);
+  }
+  .story .punch{
+    margin-top:.75rem; font-family:var(--f-mono); font-size:var(--s-1);
+    letter-spacing:.16em; text-transform:uppercase; color:var(--brass);
+  }
+  .hero .rise:nth-child(6){ animation-delay:.6s; }
+  .story.rise{ animation-delay:.75s; }
+  @keyframes fade{ from{ opacity:0; } }
+
+  @media (min-width:1181px){ .hero{ min-height:44rem; } }
+  @media (max-width:1180px){
+    .hero .hero-art{ opacity:.3; right:calc(-1 * var(--pad) - 260px); }
+    .story{ position:relative; right:auto; bottom:auto; width:auto; max-width:27.5rem; margin-top:3.5rem; }
+  }
+  @media (max-width:700px){
+    .hero{ display:flex; flex-direction:column; padding-top:1rem; }
+    .hero .hero-art{
+      order:-2; position:relative; top:auto; right:auto; opacity:1;
+      width:calc(100% + 2 * var(--pad)); max-width:none; margin:0 calc(-1 * var(--pad));
+    }
+    .story{ order:-1; margin:.4rem 0 2.2rem; padding-bottom:1.6rem; border-bottom:1px solid var(--hair-soft); }
+  }
+
   /* ---------- about ---------- */
 
   .about{ display:grid; grid-template-columns:13rem minmax(0,1fr); gap:2.2rem; align-items:start; }
@@ -319,7 +359,7 @@
   @keyframes rise{ to{ opacity:1; transform:none; } }
 
   @media (prefers-reduced-motion: reduce){
-    .rise{ animation:none; opacity:1; transform:none; }
+    .rise, .hero .hero-art{ animation:none; opacity:1; transform:none; }
     *{ transition-duration:.01ms !important; }
   }
 </style>
@@ -345,6 +385,7 @@
     <div class="lang" data-lang="no">
 
       <section class="hero">
+        <img class="hero-art" src="konge.svg" alt="" aria-hidden="true" width="720" height="460">
         <p class="kicker rise">Bitcoin-sikkerhet · Norge</p>
         <h1 class="rise">Bitcoin du fortsatt eier <em>om ti år.</em></h1>
         <p class="deck rise">Premium rådgivning innen selvoppbevaring og operasjonell sikkerhet. Ikke kursanalyse, ikke altcoins, ikke raske kroner — bare spørsmålet om hvordan verdiene dine overlever et tiår med feil, tyveri, brann, sykdom og arveoppgjør.</p>
@@ -357,6 +398,11 @@
         <div class="ctas rise">
           <a class="cta primary" href="#kontakt">Bestill 15 min behovsanalyse <span class="tag">Gratis</span></a>
           <a class="cta ghost" href="tel:+4797799842">+47 977 99 842</a>
+        </div>
+        <div class="story rise">
+          <p class="label">0-0 · Rokade</p>
+          <p class="line">I sjakk kan du miste alt annet og fortsatt vinne. Mister du kongen, er partiet over.</p>
+          <p class="punch">Nøklene dine er kongen.</p>
         </div>
       </section>
 
@@ -464,6 +510,7 @@
     <div class="lang" data-lang="en" hidden>
 
       <section class="hero">
+        <img class="hero-art" src="konge.svg" alt="" aria-hidden="true" width="720" height="460">
         <p class="kicker rise">Bitcoin security · Norway</p>
         <h1 class="rise">Bitcoin you still own <em>in ten years.</em></h1>
         <p class="deck rise">Premium advisory in self-custody and operational security. No price calls, no altcoins, no quick money — only the question of how your holdings survive a decade of mistakes, theft, fire, illness and inheritance.</p>
@@ -476,6 +523,11 @@
         <div class="ctas rise">
           <a class="cta primary" href="#kontakt-en">Book a 15-minute assessment <span class="tag">Free</span></a>
           <a class="cta ghost" href="tel:+4797799842">+47 977 99 842</a>
+        </div>
+        <div class="story rise">
+          <p class="label">0-0 · Castling</p>
+          <p class="line">In chess you can lose everything else and still win. Lose the king, and the game is over.</p>
+          <p class="punch">Your keys are the king.</p>
         </div>
       </section>
 
